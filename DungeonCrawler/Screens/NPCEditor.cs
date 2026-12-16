@@ -225,7 +225,8 @@ namespace DungeonCrawler.Screens
 
             if (_name.TextLength == 0) result.Add($"No name is provided");
             if (_name.Text.Any(c => !(char.IsAsciiDigit(c) || char.IsAsciiLetter(c)))) result.Add($"The name, \"{_name.Text}\", is invalid as only letters and numbers are allowed");
-            if (Images.ImageExistsNPC(_name.Text)) result.Add("An image for this NPC already exists and may not be overwritten through the editor");
+            if (Images.ImageExistsNPC(_name.Text)) result.Add("An image for this NPC-name already exists and may not be overwritten through the editor");
+            if (InstructionsIO.NPCExists(_name.Text)) result.Add("This NPC already exists and may not be overwritten through the editor");
 
             if (_npcImage is null) result.Add("No image has been selected for the NPC");
 

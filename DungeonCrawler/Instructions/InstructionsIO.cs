@@ -30,5 +30,6 @@ namespace DungeonCrawler.Instructions
         {
             return JsonSerializer.Deserialize<NPCInstructions>(File.ReadAllText(Path.Combine(_npcs, $"{name}.txt"))) ?? throw new Exception("Error in loading NPC");
         }
+        public static bool NPCExists(string name) => File.Exists(Path.Combine(_npcs, $"{name}.txt"));
     }
 }
