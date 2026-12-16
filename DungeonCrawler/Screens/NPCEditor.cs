@@ -16,9 +16,12 @@ namespace DungeonCrawler.Screens
     {
         private PaintPanel _npcDisplay;
 
-        private TextBox _name;
-        private NumericUpDown _health;
-        private NumericUpDown _damage;
+        private TextBox _name_Selector;
+        private TextBox _name_Header;
+        private NumericUpDown _health_Selector;
+        private TextBox _health_Header;
+        private NumericUpDown _damage_Selector;
+        private TextBox _damage_Header;
         private PaintPanel _npcImage_Display;
         private Button _npcImage_Selector;
         private Button _createNPC;
@@ -35,14 +38,34 @@ namespace DungeonCrawler.Screens
             InitializeComponent();
             _escAction = escAction;
 
-            _name = new();
-            _name.PlaceholderText = "Name";
-            _health = new();
-            _health.Minimum = 1;
-            _health.Increment = 1;
-            _damage = new();
-            _damage.Increment = 1;
-            _damage.Minimum = 1;
+            _name_Header = new();
+            _name_Header.Text = "Name:";
+            _name_Header.ReadOnly = true;
+            _name_Header.BackColor = Color.Black;
+            _name_Header.ForeColor = Color.White;
+
+            _name_Selector = new();
+
+            _health_Header = new();
+            _health_Header.Text = "HP:";
+            _health_Header.ReadOnly = true;
+            _health_Header.BackColor = Color.Black;
+            _health_Header.ForeColor = Color.White;
+
+            _health_Selector = new();
+            _health_Selector.Minimum = 1;
+            _health_Selector.Increment = 1;
+
+            _damage_Header = new();
+            _damage_Header.Text = "Damage:";
+            _damage_Header.ReadOnly = true;
+            _damage_Header.BackColor = Color.Black;
+            _damage_Header.ForeColor = Color.White;
+
+            _damage_Selector = new();
+            _damage_Selector.Increment = 1;
+            _damage_Selector.Minimum = 1;
+
             _npcImage_Display = new((e) =>
             {
                 Graphics g = e.Graphics;
@@ -54,6 +77,7 @@ namespace DungeonCrawler.Screens
                     g.DrawImage(_npcImage, g.ClipBounds);
                 }
             });
+
             _npcImage_Selector = new();
             _npcImage_Selector.Text = "Select NPC .png\n64*64 pixels is preffered, but not required";
             _npcImage_Selector.Click += (_, e) =>//~95% AI
@@ -77,6 +101,7 @@ namespace DungeonCrawler.Screens
                     }
                 }
             };
+
             _errorLog = new((e) =>
             {
                 Graphics g = e.Graphics;
@@ -96,6 +121,7 @@ namespace DungeonCrawler.Screens
                     offsetY++;
                 }
             });
+
             _createNPC = new();
             _createNPC.Text = "Create NPC";
 
@@ -106,8 +132,8 @@ namespace DungeonCrawler.Screens
 
                 if (_errors.Count == 0)
                 {
-                    InstructionsIO.SaveNPC(new NPCInstructions((int)_health.Value, (int)_damage.Value, _name.Text));
-                    Images.SaveImage(_name.Text, _npcImage ?? throw new NullReferenceException());
+                    InstructionsIO.SaveNPC(new NPCInstructions((int)_health_Selector.Value, (int)_damage_Selector.Value, _name_Selector.Text));
+                    Images.SaveImage(_name_Selector.Text, _npcImage ?? throw new NullReferenceException());
                     _escAction.Invoke();
                 }
             };
@@ -122,9 +148,9 @@ namespace DungeonCrawler.Screens
                 Font font = new Font(FontFamily.GenericMonospace, Font.Size * 1.5f, FontStyle.Bold);
 
                 //Stats
-                string hp = $"HP: {_health.Value}";
-                string name = $" Name: {_name.Text} ";
-                string damage = $"Damage: {_damage.Value}";
+                string hp = $"HP: {_health_Selector.Value}";
+                string name = $" Name: {_name_Selector.Text} ";
+                string damage = $"Damage: {_damage_Selector.Value}";
 
                 var totalSize = g.MeasureString(hp + name + damage, font);
                 float width = totalSize.Width;
@@ -147,14 +173,17 @@ namespace DungeonCrawler.Screens
                     g.DrawImage(_npcImage, offsetY / 2, 0, bounds.Width - offsetY, bounds.Height - offsetY);
                 }
             });
-            _name.TextChanged += (_, _) => { _npcDisplay.Invalidate(); UpateErrorLog(); };
-            _health.ValueChanged += (_, _) => { _npcDisplay.Invalidate(); UpateErrorLog(); };
-            _damage.ValueChanged += (_, _) => { _npcDisplay.Invalidate(); UpateErrorLog(); };
+            _name_Selector.TextChanged += (_, _) => { _npcDisplay.Invalidate(); UpateErrorLog(); };
+            _health_Selector.ValueChanged += (_, _) => { _npcDisplay.Invalidate(); UpateErrorLog(); };
+            _damage_Selector.ValueChanged += (_, _) => { _npcDisplay.Invalidate(); UpateErrorLog(); };
 
             this.Controls.Add(_npcDisplay);
-            this.Controls.Add(_name);
-            this.Controls.Add(_health);
-            this.Controls.Add(_damage);
+            this.Controls.Add(_name_Header);
+            this.Controls.Add(_name_Selector);
+            this.Controls.Add(_health_Header);
+            this.Controls.Add(_health_Selector);
+            this.Controls.Add(_damage_Header);
+            this.Controls.Add(_damage_Selector);
             this.Controls.Add(_npcImage_Display);
             this.Controls.Add(_npcImage_Selector);
             this.Controls.Add(_createNPC);
@@ -169,19 +198,28 @@ namespace DungeonCrawler.Screens
                 _npcDisplay.Size = new Size(imageDisplayWidth, imageDisplayWidth);
 
                 int width = bounds.Width - imageDisplayWidth;
+                int headerWidth = width / 8;
+                int selectorPositionX = imageDisplayWidth + headerWidth;
+                int selectorWidth = width - headerWidth;
 
-                _name.Location = new Point(imageDisplayWidth, 0);
-                _name.Size = new Size(width, _name.Size.Height);
+                _name_Header.Location = new Point(imageDisplayWidth, 0);
+                _name_Header.Size = new Size(headerWidth, _name_Selector.Size.Height);
+                _name_Selector.Location = new Point(selectorPositionX, 0);
+                _name_Selector.Size = new Size(selectorWidth, _name_Selector.Size.Height);
 
-                _health.Location = new Point(imageDisplayWidth, _name.Bounds.Bottom);
-                _health.Size = new Size(width, _health.Size.Height);
+                _health_Header.Location = new Point(imageDisplayWidth, _name_Selector.Bounds.Bottom);
+                _health_Header.Size = new Size(headerWidth, _health_Selector.Size.Height);
+                _health_Selector.Location = new Point(selectorPositionX, _name_Selector.Bounds.Bottom);
+                _health_Selector.Size = new Size(selectorWidth, _health_Selector.Size.Height);
 
-                _damage.Location = new Point(imageDisplayWidth, _health.Bounds.Bottom);
-                _damage.Size = new Size(width, _damage.Size.Height);
+                _damage_Header.Location = new Point(imageDisplayWidth, _health_Selector.Bounds.Bottom);
+                _damage_Header.Size = new Size(headerWidth, _damage_Selector.Size.Height);
+                _damage_Selector.Location = new Point(selectorPositionX, _health_Selector.Bounds.Bottom);
+                _damage_Selector.Size = new Size(selectorWidth, _damage_Selector.Size.Height);
 
-                _npcImage_Display.Location = new Point(imageDisplayWidth, _damage.Bounds.Bottom);
+                _npcImage_Display.Location = new Point(imageDisplayWidth, _damage_Selector.Bounds.Bottom);
                 _npcImage_Display.Size = new Size(width / 2, width / 2);
-                _npcImage_Selector.Location = new Point(_npcImage_Display.Bounds.Right, _damage.Bounds.Bottom);
+                _npcImage_Selector.Location = new Point(_npcImage_Display.Bounds.Right, _damage_Selector.Bounds.Bottom);
                 _npcImage_Selector.Size = new Size(width - _npcImage_Display.Size.Width, _npcImage_Display.Size.Height);
 
                 int remnantHeight = bounds.Height - _npcImage_Display.Bottom;
@@ -223,10 +261,10 @@ namespace DungeonCrawler.Screens
         {
             var result = new List<string>();
 
-            if (_name.TextLength == 0) result.Add($"No name is provided");
-            if (_name.Text.Any(c => !(char.IsAsciiDigit(c) || char.IsAsciiLetter(c)))) result.Add($"The name, \"{_name.Text}\", is invalid as only letters and numbers are allowed");
-            if (Images.ImageExistsNPC(_name.Text)) result.Add("An image for this NPC-name already exists and may not be overwritten through the editor");
-            if (InstructionsIO.NPCExists(_name.Text)) result.Add("This NPC already exists and may not be overwritten through the editor");
+            if (_name_Selector.TextLength == 0) result.Add($"No name is provided");
+            if (_name_Selector.Text.Any(c => !(char.IsAsciiDigit(c) || char.IsAsciiLetter(c)))) result.Add($"The name, \"{_name_Selector.Text}\", is invalid as only letters and numbers are allowed");
+            if (Images.ImageExistsNPC(_name_Selector.Text)) result.Add("An image for this NPC-name already exists and may not be overwritten through the editor");
+            if (InstructionsIO.NPCExists(_name_Selector.Text)) result.Add("This NPC already exists and may not be overwritten through the editor");
 
             if (_npcImage is null) result.Add("No image has been selected for the NPC");
 
