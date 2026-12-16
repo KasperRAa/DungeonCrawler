@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DungeonCrawler.Characters;
+using DungeonCrawler.Instructions;
+using DungeonCrawler.TilesFolder;
+using RoomLibrary;
+using RoomLibrary.Enums;
+
+namespace DungeonCrawler.DungeonRoomLibrary
+{
+    internal class Drawing : RoomBlueprint
+    {
+        private List<PlacementNPC> _npcs = new();
+        private List<WeaponPlacement> _weapons = new();
+
+        public int Width { get; }
+        public int Height { get; }
+
+        public string Name { get; }
+
+        public TileTypes[,] Tiles;
+
+        public Drawing(int width, int height, string name) : base(width, height)
+        {
+            Width = width * 12 + 1;
+            Height = height * 12 + 1;
+
+            Name = name;
+
+            Tiles = new TileTypes[Width, Height];
+            for (int x = 0; x < Width; x++)
+            {
+                Tiles[x, 0] = TileTypes.Wall;
+                Tiles[x, Height - 1] = TileTypes.Wall;
+            }
+            for (int y = 0; y < Height; y++)
+            {
+                Tiles[0, y] = TileTypes.Wall;
+                Tiles[Width - 1, y] = TileTypes.Wall;
+            }
+        }
+
+        public IReadOnlyList<NPC> GetNPCs() => _npcs.ConvertAll(NPC.GetFromInstructions);
+        public IReadOnlyList<WeaponPlacement> GetWeapons() => _weapons;
+
+        protected void SetDoor(Direction direction, int segment)
+        {
+            SetWall(direction, segment, true);
+
+            switch (direction)
+            {
+                case Direction.North:
+                    Tiles[segment * 13 + 6, 0               ] = TileTypes.Door;
+                    break;
+                case Direction.East:
+                    Tiles[Width - 1       , segment * 13 + 6] = TileTypes.Door;
+                    break;
+                case Direction.South:
+                    Tiles[segment * 13 + 6, Height - 1      ] = TileTypes.Door;
+                    break;
+                case Direction.West:
+                    Tiles[0               , segment * 13 + 6] = TileTypes.Door;
+                    break;
+                default:
+                    throw new Exception();
+            }
+        }
+        protected void AddNPC(PlacementNPC instruction) => _npcs.Add(instruction);
+        protected void AddWeapon(WeaponPlacement weapon) => _weapons.Add(weapon);
+    }
+}
