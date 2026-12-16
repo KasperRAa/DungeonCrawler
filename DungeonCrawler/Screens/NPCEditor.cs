@@ -130,16 +130,16 @@ namespace DungeonCrawler.Screens
                 float width = totalSize.Width;
 
                 if (width > bounds.Width) font = new Font(FontFamily.GenericMonospace, font.Size / (width / bounds.Width), FontStyle.Bold);
-                totalSize = g.MeasureString(hp + name + damage, font);
+                totalSize = g.MeasureString(damage + name + hp, font);
                 float offsetY = totalSize.Height;
 
-                var hpSize = g.MeasureString(hp, font);
-                var nameSize = g.MeasureString(name, font);
                 var damageSize = g.MeasureString(damage, font);
+                var nameSize = g.MeasureString(name, font);
+                var hpSize = g.MeasureString(hp, font);
 
-                g.DrawString(hp, font, Brushes.LightGreen, 0, bounds.Bottom - offsetY);
-                g.DrawString(name, font, Brushes.Blue, (bounds.Width - nameSize.Width - hpSize.Width - damageSize.Width) / 2 + hpSize.Width, bounds.Bottom - offsetY);
-                g.DrawString(damage, font, Brushes.Red, bounds.Width - damageSize.Width, bounds.Bottom - offsetY);
+                g.DrawString(damage, font, Brushes.Red, 0, bounds.Bottom - offsetY);
+                g.DrawString(name, font, Brushes.Blue, (bounds.Width - nameSize.Width - damageSize.Width - hpSize.Width) / 2 + damageSize.Width, bounds.Bottom - offsetY);
+                g.DrawString(hp, font, Brushes.LightGreen, bounds.Width - hpSize.Width, bounds.Bottom - offsetY);
 
                 //Image
                 if (_npcImage is not null)
