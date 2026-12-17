@@ -6,7 +6,7 @@ namespace DungeonCrawler
         {
             InitializeComponent();
 
-            SetScreen(new Screens.NPCEditor(Application.Exit));
+            SetScreen(new Screens.RoomEditor(Application.Exit));
         }
 
         public void SetScreen(UserControl screen)

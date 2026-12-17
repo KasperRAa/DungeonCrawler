@@ -43,7 +43,7 @@ namespace DungeonCrawler.DungeonRoomLibrary
             }
         }
 
-        public IReadOnlyList<NPC> GetNPCs() => _npcs.ConvertAll(NPC.GetFromInstructions);
+        public IReadOnlyList<NPC> GetNPCs() => _npcs.ConvertAll(NPC.GetFromPlacement);
         public IReadOnlyList<WeaponPlacement> GetWeapons() => _weapons;
 
         protected void SetDoor(Direction direction, int segment)
@@ -70,5 +70,43 @@ namespace DungeonCrawler.DungeonRoomLibrary
         }
         protected void AddNPC(PlacementNPC instruction) => _npcs.Add(instruction);
         protected void AddWeapon(WeaponPlacement weapon) => _weapons.Add(weapon);
+
+        public static Drawing GetFromInstructions(RoomInstructions instructions)
+        {
+            var drawing = new Drawing(instructions.Width, instructions.Height, instructions.Name);
+
+            foreach (var segment in instructions.NorthDoors) drawing.SetDoor(Direction.North, segment);
+            foreach (var segment in instructions.EastDoors) drawing.SetDoor(Direction.East, segment);
+            foreach (var segment in instructions.SouthDoors) drawing.SetDoor(Direction.South, segment);
+            foreach (var segment in instructions.WestDoors) drawing.SetDoor(Direction.West, segment);
+
+            foreach (var pos in instructions.Walls) drawing.Tiles[pos.X, pos.Y] = TileTypes.Wall;
+            foreach (var pos in instructions.Doors) drawing.Tiles[pos.X, pos.Y] = TileTypes.Door;
+
+            if (instructions.Start.HasValue)
+            {
+                var pos = instructions.Start.Value;
+                drawing.Tiles[pos.X, pos.Y] = TileTypes.Start;
+            }
+            if (instructions.End.HasValue)
+            {
+                var pos = instructions.End.Value;
+                drawing.Tiles[pos.X, pos.Y] = TileTypes.End;
+            }
+
+            foreach (var npcs in instructions.NPCs)
+            {
+                foreach (var pos in npcs.Value)
+                {
+                    drawing.AddNPC(new PlacementNPC(npcs.Key, pos));
+                }
+            }
+            foreach (var weapon in instructions.Weapons)
+            {
+                drawing.AddWeapon(weapon.Value);
+            }
+
+            return drawing;
+        }
     }
 }

@@ -19,7 +19,7 @@ namespace DungeonCrawler.Characters
             Damage = damage;
         }
 
-        public static NPC GetFromInstructions(PlacementNPC newNPC)
+        public static NPC GetFromPlacement(PlacementNPC newNPC)
         {
             if (_images.ContainsKey(newNPC.Name))
             {
@@ -33,7 +33,7 @@ namespace DungeonCrawler.Characters
             else if (Images.ImageExistsNPC(newNPC.Name))
             {
                 _images.Add(newNPC.Name, Images.GetImageNPC(newNPC.Name));
-                return GetFromInstructions(newNPC);
+                return GetFromPlacement(newNPC);
             }
             else
             {

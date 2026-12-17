@@ -45,8 +45,30 @@ namespace DungeonCrawler.DungeonRoomLibrary
             AddDefaultBlueprint(new TCross());
             AddDefaultBlueprint(new Cross());
 
-            AddCriticalBlueprint(new DefaultStart(), new StartRegulation(), 1);
-            AddCriticalBlueprint(new DefaultEnd(), new EndRegulation(), 1);
+            var instructions = InstructionsIO.GetAllRooms();
+
+            List<Drawing> starts = new();
+            List<Drawing> ends = new();
+            foreach (var instruction in instructions)
+            {
+                var drawing = Drawing.GetFromInstructions(instruction);
+
+                if (instruction.Start.HasValue) starts.Add(drawing);
+                else if (instruction.End.HasValue) ends.Add(drawing);
+                else if (instruction.IsLimited) AddImportantBlueprint(drawing, new(), 1);
+                else AddStandardBlueprint(drawing, new());
+            }
+
+            Drawing start;
+            if (starts.Count > 0) start = starts[Random.Next(starts.Count)];
+            else start = new DefaultStart();
+
+            Drawing end;
+            if (ends.Count > 0) end = ends[Random.Next(ends.Count)];
+            else end = new DefaultEnd();
+
+            AddCriticalBlueprint(start, new StartRegulation(), 1);
+            AddCriticalBlueprint(end, new EndRegulation(), 1);
         }
 
         public Tile GetTile(Point position) => _tiles[position.X, position.Y];

@@ -8,8 +8,8 @@ namespace DungeonCrawler
 {
     internal class Weapon
     {
-        public string Name { get; }
-        public int Damage { get; }
+        public string Name { get; set; }
+        public int Damage { get; set; }
 
         public Weapon(string name, int damage)
         {
