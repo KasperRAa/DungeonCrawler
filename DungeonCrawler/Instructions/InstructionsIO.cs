@@ -41,7 +41,7 @@ namespace DungeonCrawler.Instructions
                 files[i] = files[i].Split('\\').Last().Split('.').First();
             }
 
-            return files.Where(file => file != "_NOTE_").ToArray();
+            return files;
         }
 
         public static void SaveRoom(RoomInstructions instructions)
@@ -59,7 +59,6 @@ namespace DungeonCrawler.Instructions
             foreach (var path in paths)
             {
                 string data = File.ReadAllText(path);
-                if (path.Split('\\').Last().Split('.').First() == "_NOTE_") continue;
 
                 instructions.Add(JsonSerializer.Deserialize<RoomInstructions>(data, _jsonSerializerOptions) ?? throw new Exception("Error in decoding room instructions"));
             }

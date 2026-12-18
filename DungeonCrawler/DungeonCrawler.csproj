@@ -43,5 +43,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Instructions\NPCs\" />
+    <Folder Include="Assets\Instructions\Rooms\" />
+  </ItemGroup>
+
+	<Target Name="CopyEmptyProjectFolders" AfterTargets="AfterBuild">
+		<MakeDir Directories="@(Folder -> '$(OutputPath)%(Identity)')" />
+	</Target>
+
+	<Target Name="PublishEmptyProjectFolders" AfterTargets="Publish">
+		<MakeDir Directories="@(Folder -> '$(PublishDir)%(Identity)')" />
+	</Target>
 	
 </Project>
