@@ -53,16 +53,16 @@ namespace DungeonCrawler.DungeonRoomLibrary
             switch (direction)
             {
                 case Direction.North:
-                    Tiles[segment * 13 + 6, 0               ] = TileTypes.Door;
+                    Tiles[segment * 12 + 6, 0               ] = TileTypes.Door;
                     break;
                 case Direction.East:
-                    Tiles[Width - 1       , segment * 13 + 6] = TileTypes.Door;
+                    Tiles[Width - 1       , segment * 12 + 6] = TileTypes.Door;
                     break;
                 case Direction.South:
-                    Tiles[segment * 13 + 6, Height - 1      ] = TileTypes.Door;
+                    Tiles[segment * 12 + 6, Height - 1      ] = TileTypes.Door;
                     break;
                 case Direction.West:
-                    Tiles[0               , segment * 13 + 6] = TileTypes.Door;
+                    Tiles[0               , segment * 12 + 6] = TileTypes.Door;
                     break;
                 default:
                     throw new Exception();

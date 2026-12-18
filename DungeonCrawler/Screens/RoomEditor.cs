@@ -574,46 +574,44 @@ namespace DungeonCrawler.Screens
 
         private void UpdateErrors()
         {
-            var list = new List<string>();
+            _errors = new();
 
             var ins = _instructions;
 
-            if (ins.Name.Length == 0) list.Add($"The name is empty");
-            if (ins.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' ')) list.Add($"The name must only contain letters, digits and spaces");
+            if (ins.Name.Length == 0) _errors.Add($"The name is empty");
+            if (ins.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' ')) _errors.Add($"The name must only contain letters, digits and spaces");
 
             int edgeDoorCount = ins.NorthDoors.Count + ins.EastDoors.Count + ins.SouthDoors.Count + ins.WestDoors.Count;
-            if (edgeDoorCount == 0) list.Add($"This room has no external doors");
+            if (edgeDoorCount == 0) _errors.Add($"This room has no external doors");
 
-            if (ins.Start.HasValue && ins.End.HasValue) list.Add($"A room cannot contain both a Start-Tile {ins.Start.Value}\nand End-Tile {ins.End.Value}");
+            if (ins.Start.HasValue && ins.End.HasValue) _errors.Add($"A room cannot contain both a Start-Tile {ins.Start.Value}\nand End-Tile {ins.End.Value}");
 
             HashSet<Point> vitalPoints = new();
             if (ins.Start.HasValue) vitalPoints.Add(ins.Start.Value);
             if (ins.End.HasValue) vitalPoints.Add(ins.End.Value);
             foreach (var segment in ins.NorthDoors) vitalPoints.Add(new Point(segment * 12 + 6, 0));
-            foreach (var segment in ins.EastDoors) vitalPoints.Add(new Point(_instructions.Width * 12 + 1, segment * 12 + 6));
-            foreach (var segment in ins.SouthDoors) vitalPoints.Add(new Point(segment * 12 + 6, _instructions.Height * 12 + 1));
+            foreach (var segment in ins.EastDoors) vitalPoints.Add(new Point(_instructions.Width * 12, segment * 12 + 6));
+            foreach (var segment in ins.SouthDoors) vitalPoints.Add(new Point(segment * 12 + 6, _instructions.Height * 12));
             foreach (var segment in ins.WestDoors) vitalPoints.Add(new Point(0, segment * 12 + 6));
 
-            if (!CanPointsCross(vitalPoints, ins)) list.Add($"This room has vital points, which cannot access each other\nVital points are Start-Tile, End-Tile and external doors");
+            if (!CanPointsCross(vitalPoints, ins)) _errors.Add($"This room has vital points, which cannot access each other\nVital points are Start-Tile, End-Tile and external doors");
 
             foreach (var npcs in ins.NPCs)
             {
                 foreach (var npc in npcs.Value)
                 {
-                    if (ins.Walls.Contains(npc)) list.Add($"An NPC ({npcs.Key}) may not be placed on a wall {npc}");
-                    if (ins.Doors.Contains(npc)) list.Add($"An NPC ({npcs.Key}) may not be placed on a door {npc}");
-                    if (ins.Start == npc) list.Add($"An NPC ({npcs.Key}) may not be placed on a Start-Tile {npc}");
-                    if (ins.Weapons.ContainsKey(npc.GetHashCode())) list.Add($"An NPC ({npcs.Key}) may not be placed on a weapon {npc}");
+                    if (ins.Walls.Contains(npc)) _errors.Add($"An NPC ({npcs.Key}) may not be placed on a wall {npc}");
+                    if (ins.Doors.Contains(npc)) _errors.Add($"An NPC ({npcs.Key}) may not be placed on a door {npc}");
+                    if (ins.Start == npc) _errors.Add($"An NPC ({npcs.Key}) may not be placed on a Start-Tile {npc}");
+                    if (ins.Weapons.ContainsKey(npc.GetHashCode())) _errors.Add($"An NPC ({npcs.Key}) may not be placed on a weapon {npc}");
                 }
             }
 
             foreach (var weaponPlacement in ins.Weapons.Values)
             {
-                if (ins.Walls.Contains(weaponPlacement.Location)) list.Add($"A weapon may not be placed on a wall {weaponPlacement.Location}");
-                if (ins.Doors.Contains(weaponPlacement.Location)) list.Add($"A weapon may not be placed on a door {weaponPlacement.Location}");
+                if (ins.Walls.Contains(weaponPlacement.Location)) _errors.Add($"A weapon may not be placed on a wall {weaponPlacement.Location}");
+                if (ins.Doors.Contains(weaponPlacement.Location)) _errors.Add($"A weapon may not be placed on a door {weaponPlacement.Location}");
             }
-
-            _errors = list;
 
             _errorLog.Invalidate();
             _errorLog.Update();
@@ -625,7 +623,7 @@ namespace DungeonCrawler.Screens
 
             if (vitalPoints.Count < 2) return true;
 
-            var bounds = new Rectangle(0, 0, ins.Width * 12 + 2, ins.Height * 12 + 2);
+            var bounds = new Rectangle(0, 0, ins.Width * 12 + 1, ins.Height * 12 + 1);
 
             Queue<Point> queue = new();
             HashSet<Point> searched = new();
@@ -647,8 +645,7 @@ namespace DungeonCrawler.Screens
                         if (vitalPoints.Contains(newPoint))
                         {
                             searched.Add(newPoint);
-                        }
-                        continue;
+                        }continue;
                     }
 
                     if (!searched.Contains(newPoint) && !ins.Walls.Contains(newPoint))
