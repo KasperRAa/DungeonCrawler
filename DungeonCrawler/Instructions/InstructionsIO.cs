@@ -66,5 +66,6 @@ namespace DungeonCrawler.Instructions
 
             return instructions.ToArray();
         }
+        public static bool RoomExists(string name) => File.Exists(Path.Combine(_rooms, $"{name}.txt"));
     }
 }

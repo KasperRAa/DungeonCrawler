@@ -580,6 +580,7 @@ namespace DungeonCrawler.Screens
 
             if (ins.Name.Length == 0) _errors.Add($"The name is empty");
             if (ins.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' ')) _errors.Add($"The name must only contain letters, digits and spaces");
+            if (InstructionsIO.RoomExists(ins.Name)) _errors.Add($"This Room already exists and may not be overwritten through the editor");
 
             int edgeDoorCount = ins.NorthDoors.Count + ins.EastDoors.Count + ins.SouthDoors.Count + ins.WestDoors.Count;
             if (edgeDoorCount == 0) _errors.Add($"This room has no external doors");

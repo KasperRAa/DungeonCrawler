@@ -42,12 +42,6 @@
     <None Update="Assets\Images\WeaponPackage.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Instructions\NPCs\_NOTE_.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Assets\Instructions\Rooms\_NOTE_.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
-
+	
 </Project>
