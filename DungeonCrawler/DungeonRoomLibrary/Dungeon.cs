@@ -238,8 +238,7 @@ namespace DungeonCrawler.DungeonRoomLibrary
                     {
                         $"You have died\n",
                         $"The game lasted {_turns} turns, and you killed {_player.Kills} enemies\n",
-                        $"In the end, your MaxHP was {_player.MaxHP} and you wielded a {_player.Weapon.Name}, which did {_player.Weapon.Damage} damage",
-                        $"Press [ESC] to quit"
+                        $"In the end, your MaxHP was {_player.MaxHP} and you wielded a {_player.Weapon.Name}, which did {_player.Weapon.Damage} damage"
                     };
                 }
                 else
@@ -248,8 +247,7 @@ namespace DungeonCrawler.DungeonRoomLibrary
                     {
                         $"You have won\n",
                         $"The game lasted {_turns} turns, and you killed {_player.Kills} enemies\n",
-                        $"In the end, your HP was {_player.HP} out of {_player.MaxHP} and you wielded a {_player.Weapon.Name}, which did {_player.Weapon.Damage} damage",
-                        $"Press [ESC] to quit"
+                        $"In the end, your HP was {_player.HP} out of {_player.MaxHP} and you wielded a {_player.Weapon.Name}, which did {_player.Weapon.Damage} damage"
                     };
                 }
 
