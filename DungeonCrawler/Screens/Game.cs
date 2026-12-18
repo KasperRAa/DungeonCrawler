@@ -24,12 +24,9 @@ namespace DungeonCrawler.Screens
         private PaintPanel _npcDisplay;
         private NPC? _displayNPC;
 
-        private Action _escAction;
-
-        public Game(Action escAction)
+        public Game()
         {
             InitializeComponent();
-            _escAction = escAction;
 
             _dungeon = new Dungeon();
 
@@ -170,11 +167,6 @@ namespace DungeonCrawler.Screens
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if (keyData == Keys.Escape)
-            {
-                _escAction.Invoke();
-                return true;
-            }
 
             if (!_dungeon.IsConstructed) return base.ProcessCmdKey(ref msg, keyData);
 

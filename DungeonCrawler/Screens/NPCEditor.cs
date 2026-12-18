@@ -29,14 +29,11 @@ namespace DungeonCrawler.Screens
 
         private Image? _npcImage;
 
-        private Action _escAction;
-
         private IReadOnlyList<string> _errors = new List<string>();
 
-        public NPCEditor(Action escAction)
+        public NPCEditor()
         {
             InitializeComponent();
-            _escAction = escAction;
 
             _name_Header = new();
             _name_Header.Text = "Name:";
@@ -124,7 +121,6 @@ namespace DungeonCrawler.Screens
 
             _createNPC = new();
             _createNPC.Text = "Create NPC";
-
             _createNPC.Click += (_, e) =>
             {
                 _errors = GetErrors();
@@ -134,9 +130,9 @@ namespace DungeonCrawler.Screens
                 {
                     InstructionsIO.SaveNPC(new NPCInstructions((int)_health_Selector.Value, (int)_damage_Selector.Value, _name_Selector.Text));
                     Images.SaveImage(_name_Selector.Text, _npcImage ?? throw new NullReferenceException());
-                    _escAction.Invoke();
                 }
             };
+
             _npcDisplay = new((e) =>
             {
                 Graphics g = e.Graphics;
@@ -234,16 +230,6 @@ namespace DungeonCrawler.Screens
             UpateErrorLog();
         }
 
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        {
-            if (keyData == Keys.Escape)
-            {
-                _escAction.Invoke();
-                return true;
-            }
-
-            return base.ProcessCmdKey(ref msg, keyData);
-        }
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);

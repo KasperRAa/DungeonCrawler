@@ -1,3 +1,5 @@
+using DungeonCrawler.Screens;
+
 namespace DungeonCrawler
 {
     public partial class Form1 : Form
@@ -6,7 +8,22 @@ namespace DungeonCrawler
         {
             InitializeComponent();
 
-            SetScreen(new Screens.RoomEditor(Application.Exit));
+            gameButton.Click += (_, _) =>
+            {
+                SetScreen(new Game());
+            };
+            roomEditorButton.Click += (_, _) =>
+            {
+                SetScreen(new RoomEditor());
+            };
+            helpButton.Click += (_, _) =>
+            {
+
+            };
+            npcEditorButon.Click += (_, _) =>
+            {
+                SetScreen(new NPCEditor());
+            };
         }
 
         public void SetScreen(UserControl screen)
@@ -14,6 +31,8 @@ namespace DungeonCrawler
             screenPanel.Controls.Clear();
             screen.Dock = DockStyle.Fill;
             screenPanel.Controls.Add(screen);
+
+            screen.Focus();
         }
 
     }

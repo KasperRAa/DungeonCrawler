@@ -45,16 +45,13 @@ namespace DungeonCrawler.Screens
 
         private PaintPanel _errorLog;
 
-        private Action _escAction;
-
         private TileTypes _selectedType = TileTypes.Floor;
 
         private List<string> _errors = new();
 
-        public RoomEditor(Action escAction)
+        public RoomEditor()
         {
             InitializeComponent();
-            _escAction = escAction;
 
             _roomDisplay = new((e) =>
             {
@@ -299,8 +296,6 @@ namespace DungeonCrawler.Screens
                 if (_errors.Count > 0) return;
 
                 InstructionsIO.SaveRoom(_instructions);
-
-                _escAction.Invoke();
             };
 
             _errorLog = new((e) =>
@@ -471,17 +466,6 @@ namespace DungeonCrawler.Screens
             };
 
             UpdateErrors();
-        }
-
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        {
-            if (keyData == Keys.Escape)
-            {
-                _escAction.Invoke();
-                return true;
-            }
-
-            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         protected override void OnPaint(PaintEventArgs e)
