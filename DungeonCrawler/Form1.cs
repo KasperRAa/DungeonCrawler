@@ -18,12 +18,14 @@ namespace DungeonCrawler
             };
             helpButton.Click += (_, _) =>
             {
-
+                SetScreen(new DungeonCrawler.Screens.Help());
             };
             npcEditorButon.Click += (_, _) =>
             {
                 SetScreen(new NPCEditor());
             };
+
+            SetScreen(new DungeonCrawler.Screens.Help());
         }
 
         public void SetScreen(UserControl screen)
